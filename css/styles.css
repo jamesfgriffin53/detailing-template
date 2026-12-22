@@ -355,3 +355,5 @@ body.home .mobile-bar.bar-shown{transform:none;opacity:1;pointer-events:auto}
   .stat b{font-size:2.1rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* hero v2 */
