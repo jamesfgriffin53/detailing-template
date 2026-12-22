@@ -58,4 +58,18 @@
       }
     });
   }
+  // Mobile sticky bar: on the homepage, keep it hidden while the hero is on screen so it doesn't crowd the hero buttons.
+  var bar = document.querySelector(".mobile-bar");
+  var hero = document.querySelector(".hero");
+  if (bar && hero && document.body.classList.contains("home")) {
+    var updateBar = function () {
+      var past = hero.getBoundingClientRect().bottom <= window.innerHeight * 0.6;
+      bar.classList.toggle("bar-shown", past);
+      bar.setAttribute("aria-hidden", String(!past));
+    };
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+    window.addEventListener("resize", updateBar);
+  }
+
 })();

@@ -120,7 +120,7 @@ function layout(page, body) {
 '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + preload + "\n" +
 '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
 '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n' +
-'<link rel="stylesheet" href="/css/styles.css">\n' + schema(page) + "\n</head>\n<body>\n" +
+'<link rel="stylesheet" href="/css/styles.css">\n' + schema(page) + "\n</head>\n<body" + (page.path === "/" ? ' class="home"' : "") + ">\n" +
 header(page.nav) + '\n<main id="main">\n' + body + "\n</main>\n" + footer() + '\n<script src="/js/site.js" defer></scr' + "ipt>\n</body>\n</html>\n";
 }
 

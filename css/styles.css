@@ -102,7 +102,9 @@ body.menu-open{overflow:hidden}
 @media (min-width:961px){.hero h1 span{white-space:nowrap}.hero h1{font-size:clamp(3.4rem,5.6vw,5.4rem)}}
 .hero h1 .l2{color:var(--accent-2)}
 .hero .tagline{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
-.hero .tagline b{color:var(--accent-2);font-weight:600}
+.hero .tagline b{color:#fff;font-weight:600}
+.hero .eyebrow{color:rgba(255,255,255,.78)}
+.hero .eyebrow::before{background:rgba(255,255,255,.78)}
 .hero p.sub{font-size:1.15rem;max-width:540px;color:#E5E7EB}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .hero-badges{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;list-style:none}
@@ -288,6 +290,12 @@ textarea{min-height:120px;resize:vertical}
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(9,9,11,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
 .mobile-bar .btn{flex:1;padding:14px 10px}
 
+/* Sticky bar stays out of the way while the home hero is on screen */
+body.home .mobile-bar{transform:translateY(110%);opacity:0;pointer-events:none}
+body.home .mobile-bar.bar-shown{transform:none;opacity:1;pointer-events:auto}
+.mobile-bar.bar-hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+.mobile-bar{transition:transform .3s ease,opacity .3s ease}
+
 /* Responsive */
 @media (max-width:1080px){
   .nav{gap:22px}
@@ -318,17 +326,24 @@ textarea{min-height:120px;resize:vertical}
   .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
   .gallery figure:first-child{grid-column:span 2;aspect-ratio:16/10}
-  .hero{min-height:auto;display:block}
-  .hero-media{position:relative;height:210px}
-  .hero-media img{object-position:72% center}
-  .hero-media::after{background:linear-gradient(180deg,rgba(9,9,11,.25) 0%,rgba(9,9,11,0) 40%,rgba(9,9,11,.85) 85%,var(--bg) 100%)}
-  .hero-inner{padding-top:22px;padding-bottom:48px}
+  /* Mobile hero: full-bleed photo BEHIND the copy, sized to fill the first screen */
+  .hero{display:flex;align-items:flex-start;min-height:calc(100vh - var(--header-h) - 76px);min-height:calc(100svh - var(--header-h) - 76px)}
+  .hero-media{position:absolute;inset:0;height:auto}
+  /* Enlarge the photo so the Corvette is big and sits behind/around the copy; fade its lower edge into the background */
+  .hero-media img{position:absolute;top:20px;right:-20%;left:auto;width:190%;max-width:none;height:auto;object-fit:fill;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+  .hero-media::after{background:
+    linear-gradient(180deg,rgba(9,9,11,.4) 0%,rgba(9,9,11,.05) 14%,rgba(9,9,11,.1) 34%,rgba(9,9,11,.5) 52%,rgba(9,9,11,.78) 72%,rgba(9,9,11,.94) 100%),
+    linear-gradient(90deg,rgba(9,9,11,.55) 0%,rgba(9,9,11,.22) 55%,rgba(9,9,11,0) 100%)}
+  .hero-inner{width:100%;padding-top:clamp(96px,19svh,160px);padding-bottom:24px}
   .hero-actions .btn{flex:1 1 calc(50% - 8px);padding-left:14px;padding-right:14px}
-  .hero h1{font-size:clamp(2.8rem,13.5vw,3.6rem);margin-bottom:.25em}
-  .hero .tagline{font-size:1.25rem;margin-bottom:10px}
-  .hero p.sub{font-size:1.02rem}
-  .hero .eyebrow{margin-bottom:10px}
-  .hero-actions{margin-top:20px}
+  .hero h1{font-size:clamp(2.6rem,12.5vw,3.2rem);line-height:.98;margin-bottom:.22em;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+  .hero .tagline{font-size:1.15rem;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+  .hero p.sub{font-size:.98rem;line-height:1.5;margin-bottom:.8em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+  .hero .eyebrow{margin-bottom:8px;font-size:.9rem;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+  .hero-actions{margin-top:14px;gap:10px}
+  .hero-actions .btn{padding-top:13px;padding-bottom:13px}
+  .hero-badges{margin-top:22px !important}
+  .hero-badges li{text-shadow:0 1px 8px rgba(0,0,0,.9)}
   .hero-actions .btn{flex:1 1 auto}
   .hero-badges{margin-top:30px;gap:8px 18px}
   .form-card{padding:28px 20px}
